@@ -8,14 +8,17 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-# Load API key from .env
+# Load environment variables
 load_dotenv()
 
-LECTO_API_KEY = os.getenv("LECTO_API_KEY")
+LECTO_API_KEY = os.environ.get("LECTO_API_KEY", "").strip()
 LECTO_URL = "https://api.lecto.ai/v1/translate/text"
 
 # Supported languages
-LanguageCode = Literal["en", "ta", "hi", "kn", "ml", "fr", "de", "es", "ja"]
+LanguageCode = Literal[
+    "en", "ta", "hi", "kn", "ml",
+    "fr", "de", "es", "ja"
+]
 
 LANGUAGES = {
     "en": "English",
@@ -32,13 +35,18 @@ LANGUAGES = {
 app = FastAPI(
     title="LinguaAI - Language Translator",
     description="AI-powered multilingual translation API",
-    version="2.0.0"
+    version="2.0.1"
 )
 
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[
+        "https://gvdhaaniyashree.github.io",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -55,7 +63,7 @@ async def home():
     return {
         "status": "healthy",
         "project": "LinguaAI",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "supported_languages": LANGUAGES
     }
 
@@ -79,10 +87,12 @@ async def translate(request: TranslationRequest):
             detail="Please enter text to translate."
         )
 
-    if not LECTO_API_KEY:
+    api_key = os.environ.get("LECTO_API_KEY", "").strip()
+
+    if not api_key:
         raise HTTPException(
             status_code=500,
-            detail="Lecto API key is missing. Check your .env file."
+            detail="Lecto API key is missing. Check Render Environment Variables."
         )
 
     if request.source_language == request.target_language:
@@ -93,7 +103,7 @@ async def translate(request: TranslationRequest):
         }
 
     headers = {
-        "X-API-Key": LECTO_API_KEY,
+        "X-API-Key": api_key,
         "Content-Type": "application/json"
     }
 
@@ -166,8 +176,8 @@ async def translate(request: TranslationRequest):
     except HTTPException:
         raise
 
-    except Exception as error:
+    except Exception:
         raise HTTPException(
             status_code=500,
-            detail=f"Unexpected error: {str(error)}"
+            detail="An unexpected server error occurred."
         )
