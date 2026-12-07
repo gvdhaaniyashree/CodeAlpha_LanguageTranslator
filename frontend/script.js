@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000/translate";
+const API_URL = "https://linguaai-backend-4yub.onrender.com/translate";
 
 // Get HTML elements
 const sourceLanguage = document.getElementById("sourceLanguage");
