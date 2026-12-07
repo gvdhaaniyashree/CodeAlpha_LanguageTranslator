@@ -1,0 +1,574 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #a78bfa;
+    --pink: #ec4899;
+    --dark: #090817;
+    --glass: rgba(255, 255, 255, 0.055);
+    --border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==============================
+   ANIMATED BACKGROUND
+============================== */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.3;
+    z-index: -2;
+    pointer-events: none;
+    animation: floatGlow 9s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: #7826ff;
+    top: -150px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #d12eaa;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(70px, 60px) scale(1.25);
+    }
+}
+
+/* Particles */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    background: #c4b5fd;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 12px #a78bfa;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span:last-child {
+    color: var(--purple);
+}
+
+.logo-icon {
+    color: var(--pink);
+    margin-right: 7px;
+}
+
+.nav-tag {
+    border: 1px solid var(--border);
+    background: var(--glass);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #d8d3f0;
+    backdrop-filter: blur(15px);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 25px 50px;
+}
+
+.hero {
+    text-align: center;
+    margin: 30px 0 55px;
+    animation: appear 1s ease both;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 30px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #c4b5fd;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -2.5px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #c4b5fd,
+        #f0abfc,
+        #a78bfa,
+        #c4b5fd
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    to {
+        background-position: 300% 0;
+    }
+}
+
+.hero p {
+    margin-top: 20px;
+    color: #a5a1bd;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   TRANSLATION CARDS
+============================== */
+
+.translator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    position: relative;
+}
+
+.translation-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    min-height: 290px;
+    backdrop-filter: blur(25px);
+    transition: 0.4s ease;
+    animation: cardAppear 0.8s ease both;
+}
+
+.translation-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.result-card {
+    animation-delay: 0.4s;
+}
+
+.translation-card:hover {
+    border-color: rgba(167, 139, 250, 0.55);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 45px rgba(124, 58, 237, 0.15);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.language-label {
+    font-size: 11px;
+    color: #9c8cbd;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+select {
+    background: #211a38;
+    color: white;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    padding: 10px 15px;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+select:focus {
+    border-color: var(--purple);
+}
+
+select option {
+    background: #211a38;
+    color: white;
+}
+
+textarea {
+    width: 100%;
+    height: 155px;
+    resize: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 22px 0;
+}
+
+textarea::placeholder {
+    color: #77718e;
+}
+
+.translated-text {
+    min-height: 155px;
+    padding: 22px 0;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    color: #e9ddff;
+    white-space: pre-wrap;
+}
+
+.placeholder {
+    color: #77718e;
+}
+
+/* Translation reveal */
+
+.translation-reveal {
+    animation: reveal 0.65s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Card Footer */
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8c85a5;
+    font-size: 11px;
+}
+
+.icon-button {
+    background: transparent;
+    border: none;
+    color: #c4b5fd;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.icon-button:hover {
+    background: rgba(167, 139, 250, 0.15);
+    color: white;
+}
+
+/* ==============================
+   SWAP BUTTON
+============================== */
+
+.swap-button {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    border: 1px solid rgba(167, 139, 250, 0.5);
+    background: #24183d;
+    color: #d8b4fe;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.2);
+}
+
+.swap-button:hover {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.15);
+    background: #8b5cf6;
+    color: white;
+}
+
+/* ==============================
+   TRANSLATE BUTTON
+============================== */
+
+.action-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+}
+
+.translate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 17px 42px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #7c3aed, #c026d3, #8b5cf6);
+    background-size: 200% 100%;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 35px rgba(168, 85, 247, 0.3);
+    transition: 0.4s;
+    animation: buttonGlow 3s infinite alternate;
+}
+
+@keyframes buttonGlow {
+    from {
+        box-shadow: 0 5px 20px rgba(168, 85, 247, 0.25);
+    }
+    to {
+        box-shadow: 0 5px 35px rgba(236, 72, 153, 0.5);
+    }
+}
+
+.translate-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    background-position: 100% 0;
+}
+
+.translate-button:active {
+    transform: scale(0.97);
+}
+
+.translate-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+/* ==============================
+   FEATURES
+============================== */
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 45px;
+    margin-top: 60px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #aaa3c4;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.feature span {
+    font-size: 19px;
+}
+
+.feature:hover {
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #79738f;
+    font-size: 12px;
+}
+
+footer span {
+    color: #ec4899;
+}
+
+/* ==============================
+   GENERAL ANIMATIONS
+============================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 22px 18px;
+    }
+
+    .nav-tag {
+        font-size: 8px;
+        padding: 8px 10px;
+    }
+
+    .container {
+        padding: 20px 15px 40px;
+    }
+
+    .hero {
+        margin: 30px 0 40px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .translator {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .swap-button {
+        position: relative;
+        left: 50%;
+        top: auto;
+        transform: translateX(-50%) rotate(90deg);
+        margin: -5px 0;
+    }
+
+    .swap-button:hover {
+        transform: translateX(-50%) rotate(270deg) scale(1.1);
+    }
+
+    .features {
+        gap: 22px;
+        margin-top: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
